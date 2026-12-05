@@ -1,5 +1,14 @@
 # Website
 
+## FDNY 中文学习资料
+
+- 中文入口：`/zh-Hans/docs/fdny`，英文站不添加该栏目。
+- 独立中文译稿：`translations/fdny/F-60-中文译稿.md` 和 `translations/fdny/G-60-中文译稿.md`。
+- 网站章节：`docs/fdny/`，内容全中文；英文构建排除此目录。共10个教材章节及介绍、速记、20道自编练习题、记录表。
+- 依据所提供的2026年1月原书；插图改用中文图意说明或表格，不是含全部原图的中文版PDF。重要原文歧义均有译注。
+
+本地中文预览：`npm run start -- --locale zh-Hans`。
+
 This website is built using [Docusaurus](https://docusaurus.io/), a modern static website generator.
 
 ## Installation

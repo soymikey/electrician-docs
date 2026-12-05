@@ -3,6 +3,25 @@ import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
 const sidebars: SidebarsConfig = {
   tutorialSidebar: [
     'intro',
+    ...(process.env.DOCUSAURUS_CURRENT_LOCALE === 'zh-Hans'
+      ? [{
+          type: 'category' as const,
+          label: 'FDNY 消防证书',
+          link: {type: 'doc' as const, id: 'fdny/index'},
+          items: [
+            {type: 'category' as const, label: 'F-60 动火消防监护', items: [
+              'fdny/f60/introduction', 'fdny/f60/hot-work',
+              'fdny/f60/emergency', 'fdny/f60/battery',
+            ]},
+            {type: 'category' as const, label: 'G-60 燃气动火操作', items: [
+              'fdny/g60/introduction', 'fdny/g60/hot-work',
+              'fdny/g60/equipment', 'fdny/g60/cylinders',
+              'fdny/g60/extinguishers', 'fdny/g60/battery',
+            ]},
+            'fdny/review', 'fdny/practice', 'fdny/forms',
+          ],
+        }]
+      : []),
     {
       type: 'category',
       label: 'Getting Started',

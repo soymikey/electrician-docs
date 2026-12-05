@@ -89,7 +89,7 @@ const contentByLocale: Record<string, HomeContent> = {
     layoutDescription: '围绕 Core、Electrical、HVACR 和 EPA 608 四本教材整理的课程学习笔记。',
     eyebrow: '课堂学习 · 模块复习 · 实地考察',
     title: '电工与暖通制冷课程学习笔记',
-    subtitle: '以 Core、Electrical、HVACR 和 EPA 608 四本教材为主线，配合模块复习、实地考察和 YouTube 补充学习，保留关键英文术语。',
+    subtitle: '以 Core、Electrical、HVACR 和 EPA 608 四本教材为主线，配合 FDNY 消防证书中文资料、模块复习、实地考察和 YouTube 补充学习，保留关键英文术语。',
     primaryAction: '开始学习',
     secondaryAction: '查看视频索引',
     safetyTitle: '安全边界',
@@ -115,6 +115,11 @@ const contentByLocale: Record<string, HomeContent> = {
         title: 'EPA 608 备考手册',
         description: '包含考试介绍、Core、Type I、Type II 和 Type III，目录位于 HVACR 下。',
         href: '/docs/hvacr/epa-608/introduction',
+      },
+      {
+        title: 'FDNY 消防证书 · F-60 / G-60',
+        description: '动火消防监护与燃气焊炬操作中文学习资料，附速记、练习和记录表。',
+        href: '/docs/fdny',
       },
       {
         title: '入门指南',

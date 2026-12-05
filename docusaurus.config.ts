@@ -2,6 +2,7 @@ import {themes as prismThemes} from 'prism-react-renderer';
 import rehypeKatex from 'rehype-katex';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
+import {GlobExcludeDefault} from '@docusaurus/utils';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
@@ -57,6 +58,12 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
+          // Chinese source pages are discoverable by the docs plugin, but are
+          // excluded entirely from the English build (routes and search).
+          exclude: [
+            ...GlobExcludeDefault,
+            ...(process.env.DOCUSAURUS_CURRENT_LOCALE === 'zh-Hans' ? [] : ['fdny/**']),
+          ],
           rehypePlugins: [rehypeKatex],
         },
         blog: false,
@@ -110,6 +117,9 @@ const config: Config = {
           ],
         },
         {to: '/docs/field-trip', label: 'Field Trip', position: 'left'},
+        ...(process.env.DOCUSAURUS_CURRENT_LOCALE === 'zh-Hans'
+          ? [{to: '/docs/fdny', label: 'FDNY 消防证书', position: 'left' as const}]
+          : []),
         {
           label: 'Supplementary Learning',
           position: 'left',
