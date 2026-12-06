@@ -6,8 +6,8 @@ export type PracticeQuestion = {
   options: string[];
   answerIndex: number;
   explanation: string;
-  sourcePdfPage: number;
-  answerSource: string;
+  sourcePdfPage?: number;
+  answerSource?: string;
 };
 
 const fdnyF60Practice: PracticeQuestion[] = [

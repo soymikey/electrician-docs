@@ -1,13 +1,21 @@
 import React, {useEffect, useState} from 'react';
-import questions, {type PracticeQuestion} from '@site/src/data/fdnyF60Practice';
+import f60Questions, {type PracticeQuestion} from '@site/src/data/fdnyF60Practice';
 
 import styles from './practice-quiz.module.css';
 
-const wrongQuestionsStorageKey = 'electrician-docs:fdny-f60:wrong-questions:v1';
-const sections = [...new Set(questions.map((question) => question.section))];
 type PracticeMode = 'all' | 'wrong';
 
-export default function PracticeQuiz() {
+type PracticeQuizProps = {
+  questions?: PracticeQuestion[];
+  examKey?: string;
+};
+
+export default function PracticeQuiz({
+  questions = f60Questions,
+  examKey = 'fdny-f60',
+}: PracticeQuizProps) {
+  const wrongQuestionsStorageKey = `electrician-docs:${examKey}:wrong-questions:v1`;
+  const sections = [...new Set(questions.map((question) => question.section))];
   const [wrongQuestionIds, setWrongQuestionIds] = useState<string[]>([]);
   const [storageReady, setStorageReady] = useState(false);
   const [selectedSection, setSelectedSection] = useState('All topics');

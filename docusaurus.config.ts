@@ -63,7 +63,7 @@ const config: Config = {
           exclude: [
             ...GlobExcludeDefault,
             ...(process.env.DOCUSAURUS_CURRENT_LOCALE === 'zh-Hans'
-              ? ['practice/fdny-f60-first-10.md']
+              ? ['practice/fdny-f60-first-10.md', 'practice/fdny-g60-first-180.md']
               : ['fdny/**']),
           ],
           rehypePlugins: [rehypeKatex],

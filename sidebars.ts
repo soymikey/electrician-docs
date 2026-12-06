@@ -27,7 +27,7 @@ const sidebars: SidebarsConfig = {
       : [{
           type: 'category' as const,
           label: 'FDNY Practice',
-          items: ['practice/fdny-f60-first-10'],
+          items: ['practice/fdny-f60-first-10', 'practice/fdny-g60-first-180'],
         }]),
     {
       type: 'category',
