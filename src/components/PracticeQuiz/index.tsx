@@ -15,6 +15,7 @@ export default function PracticeQuiz({
   examKey = 'fdny-f60',
 }: PracticeQuizProps) {
   const wrongQuestionsStorageKey = `electrician-docs:${examKey}:wrong-questions:v1`;
+  const progressStorageKey = `electrician-docs:${examKey}:practice-progress:v1`;
   const sections = [...new Set(questions.map((question) => question.section))];
   const [wrongQuestionIds, setWrongQuestionIds] = useState<string[]>([]);
   const [storageReady, setStorageReady] = useState(false);
@@ -36,10 +37,66 @@ export default function PracticeQuiz({
       );
     } catch {
       setWrongQuestionIds([]);
+    }
+
+    try {
+      const storedProgress = window.localStorage.getItem(progressStorageKey);
+      const parsedProgress: unknown = storedProgress ? JSON.parse(storedProgress) : null;
+      if (parsedProgress && typeof parsedProgress === 'object') {
+        const progress = parsedProgress as {
+          mode?: unknown;
+          selectedSection?: unknown;
+          questionIds?: unknown;
+          questionIndex?: unknown;
+          selectedOption?: unknown;
+          correctCount?: unknown;
+          completed?: unknown;
+        };
+        const validIds = new Set(questions.map((question) => question.id));
+        if (Array.isArray(progress.questionIds)) {
+          const restoredQuestions = progress.questionIds
+            .filter((id): id is string => typeof id === 'string' && validIds.has(id))
+            .map((id) => questions.find((question) => question.id === id)!)
+            .filter(Boolean);
+          setSessionQuestions(restoredQuestions);
+          setMode(progress.mode === 'wrong' ? 'wrong' : 'all');
+
+          if (
+            progress.selectedSection === 'All topics' ||
+            (typeof progress.selectedSection === 'string' && questions.some((question) => question.section === progress.selectedSection))
+          ) {
+            setSelectedSection(progress.selectedSection as string);
+          }
+
+          const maxIndex = Math.max(0, restoredQuestions.length - 1);
+          const restoredIndex = typeof progress.questionIndex === 'number' && Number.isInteger(progress.questionIndex)
+            ? Math.min(Math.max(progress.questionIndex, 0), maxIndex)
+            : 0;
+          setQuestionIndex(restoredIndex);
+
+          const currentQuestion = restoredQuestions[restoredIndex];
+          setSelectedOption(
+            typeof progress.selectedOption === 'number' &&
+              Number.isInteger(progress.selectedOption) &&
+              progress.selectedOption >= 0 &&
+              progress.selectedOption < (currentQuestion?.options.length ?? 0)
+              ? progress.selectedOption
+              : null,
+          );
+          setCorrectCount(
+            typeof progress.correctCount === 'number' && Number.isFinite(progress.correctCount)
+              ? Math.max(0, Math.floor(progress.correctCount))
+              : 0,
+          );
+          setCompleted(progress.completed === true);
+        }
+      }
+    } catch {
+      // Ignore invalid saved progress and start a fresh practice session.
     } finally {
       setStorageReady(true);
     }
-  }, []);
+  }, [progressStorageKey, questions, wrongQuestionsStorageKey]);
 
   useEffect(() => {
     if (!storageReady) return;
@@ -49,6 +106,36 @@ export default function PracticeQuiz({
       // Practice still works if this browser blocks local storage.
     }
   }, [storageReady, wrongQuestionIds]);
+
+  useEffect(() => {
+    if (!storageReady) return;
+    try {
+      window.localStorage.setItem(
+        progressStorageKey,
+        JSON.stringify({
+          mode,
+          selectedSection,
+          questionIds: sessionQuestions.map((question) => question.id),
+          questionIndex,
+          selectedOption,
+          correctCount,
+          completed,
+        }),
+      );
+    } catch {
+      // Practice still works if this browser blocks local storage.
+    }
+  }, [
+    completed,
+    correctCount,
+    mode,
+    progressStorageKey,
+    questionIndex,
+    selectedOption,
+    selectedSection,
+    sessionQuestions,
+    storageReady,
+  ]);
 
   function startPractice(nextMode: PracticeMode, section = selectedSection) {
     const pool = questions.filter((question) => {
@@ -219,7 +306,7 @@ export default function PracticeQuiz({
               <input
                 checked={checked}
                 disabled={selectedOption !== null}
-                name={`f60-question-${question.id}`}
+                name={`${examKey}-question-${question.id}`}
                 onChange={() => {
                   setSelectedOption(optionIndex);
                   if (optionIndex === question.answerIndex) {
@@ -269,7 +356,7 @@ export default function PracticeQuiz({
       </div>
 
       <p className={styles.storageNote}>
-        Wrong answers are saved in this browser. Your active wrong-question list: {wrongCount}.
+        Your practice progress and wrong answers are saved in this browser. Active wrong questions: {wrongCount}.
       </p>
     </section>
   );
