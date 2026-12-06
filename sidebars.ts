@@ -22,6 +22,13 @@ const sidebars: SidebarsConfig = {
           ],
         }]
       : []),
+    ...(process.env.DOCUSAURUS_CURRENT_LOCALE === 'zh-Hans'
+      ? []
+      : [{
+          type: 'category' as const,
+          label: 'FDNY Practice',
+          items: ['practice/fdny-f60-first-10'],
+        }]),
     {
       type: 'category',
       label: 'Getting Started',

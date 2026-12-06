@@ -62,7 +62,9 @@ const config: Config = {
           // excluded entirely from the English build (routes and search).
           exclude: [
             ...GlobExcludeDefault,
-            ...(process.env.DOCUSAURUS_CURRENT_LOCALE === 'zh-Hans' ? [] : ['fdny/**']),
+            ...(process.env.DOCUSAURUS_CURRENT_LOCALE === 'zh-Hans'
+              ? ['practice/fdny-f60-first-10.md']
+              : ['fdny/**']),
           ],
           rehypePlugins: [rehypeKatex],
         },
